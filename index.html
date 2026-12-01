@@ -128,8 +128,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   outline-offset:3px
 }
 
-/* الشريط العلوي */
-
 .nav-glass{
   min-height:82px;
   width:100%;
@@ -149,7 +147,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   transition:background .35s ease
 }
 
-/* شعار المؤسسة */
 
 .logo-box{
   display:flex;
@@ -174,7 +171,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 body.dark-mode .logo-box .logo-light{display:none}
 body.dark-mode .logo-box .logo-dark{display:block}
 
-/* البحث */
 
 .search-wrapper{
   flex:1;
@@ -217,7 +213,7 @@ body.dark-mode .logo-box .logo-dark{display:block}
   opacity:1
 }
 
-/* أيقونات الشريط العلوي الدائرية الزجاجية */
+ 
 
 .nav-actions{
   display:flex;
@@ -266,8 +262,6 @@ body.dark-mode .logo-box .logo-dark{display:block}
   top:8px;
   left:9px
 }
-
-/* القائمة الجانبية */
 
 .sidebar-overlay{
   position:fixed;
@@ -341,7 +335,6 @@ body.dark-mode .logo-box .logo-dark{display:block}
   color:var(--main)
 }
 
-/* القائمة الجانبية - الوضع الليلي (زجاجية عائمة) */
 
 body.dark-mode .side-menu{
   position:fixed;
@@ -427,7 +420,6 @@ body.dark-mode .side-links li:hover{
   box-shadow:0 8px 20px var(--shadow),inset 0 1px 0 rgba(255,255,255,.5)
 }
 
-/* الواجهة الرئيسية */
 
 .hero{
   position:relative;
@@ -493,7 +485,7 @@ body.dark-mode .hero{
   50%{transform:translateY(9px)}
 }
 
-/* بطاقات الخدمات */
+
 
 .services-list{
   width:min(1015px,calc(100% - 32px));
@@ -567,7 +559,6 @@ body.dark-mode .hero{
   line-height:1.7
 }
 
-/* الصفحات الداخلية */
 
 .view-container{
   display:none;
@@ -714,7 +705,6 @@ body.dark-mode .hero{
   background:white
 }
 
-/* التنبيهات */
 
 .toast{
   position:fixed;
@@ -750,7 +740,6 @@ footer{
   font-size:13px
 }
 
-/* الأجهزة اللوحية */
 
 @media(max-width:850px){
   .nav-glass{gap:8px;padding:0 12px}
@@ -766,7 +755,6 @@ footer{
   .search-wrapper{max-width:300px}
 }
 
-/* الجوال */
 
 @media(max-width:600px){
   .nav-glass{
@@ -855,18 +843,17 @@ footer{
   </ul>
 </aside>
 
-<!-- الشريط العلوي -->
 
 <nav class="nav-glass">
 
-  <!-- الشعار الرسمي -->
+  
 
   <div class="logo-box" onclick="showView('home')" aria-label="الصفحة الرئيسية">
     <img class="logo-light" src="tvtc-logo.png" alt="المؤسسة العامة للتدريب التقني والمهني">
     <img class="logo-dark" src="tvtc-logo-dark.png" alt="المؤسسة العامة للتدريب التقني والمهني">
   </div>
 
-  <!-- مربع البحث -->
+  
 
   <div class="search-wrapper">
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -880,13 +867,11 @@ footer{
       placeholder="ابحث هنا عن غرض..."
       oninput="searchItems()"
       aria-label="ابحث عن غرض">
-  </div>
-
-  <!-- الأيقونات: القائمة في النهاية -->
+  </>
 
   <div class="nav-actions">
 
-    <!-- معلومات -->
+    
 
     <button class="nav-icon"
       onclick="showView('info')"
@@ -901,7 +886,7 @@ footer{
 
     </button>
 
-    <!-- المساعدة -->
+    
 
     <button class="nav-icon"
       onclick="showView('help')"
@@ -916,7 +901,7 @@ footer{
 
     </button>
 
-    <!-- الإشعارات -->
+    
 
     <button class="nav-icon"
       onclick="showNotifications()"
@@ -932,7 +917,7 @@ footer{
 
     </button>
 
-    <!-- الوضع الليلي -->
+    
 
     <button class="nav-icon"
       onclick="toggleTheme()"
@@ -945,7 +930,7 @@ footer{
 
     </button>
 
-    <!-- القائمة في آخر الترتيب -->
+    
 
     <button class="nav-icon"
       onclick="toggleMenu()"
@@ -961,7 +946,7 @@ footer{
   </div>
 </nav>
 
-<!-- الواجهة الرئيسية -->
+
 
 <header class="hero" id="hero">
 
@@ -1068,7 +1053,7 @@ footer{
   </section>
 </main>
 
-<!-- تسجيل الأغراض -->
+
 
 <section id="form-view" class="view-container">
 
@@ -1112,7 +1097,7 @@ footer{
   </div>
 </section>
 
-<!-- قائمة المفقودات -->
+
 
 <section id="list-view" class="view-container">
 
@@ -1128,7 +1113,7 @@ footer{
   </div>
 </section>
 
-<!-- إنشاء QR -->
+
 
 <section id="qr-view" class="view-container">
 
@@ -1159,7 +1144,7 @@ footer{
   </div>
 </section>
 
-<!-- الدعم الفني -->
+
 
 <section id="support-view" class="view-container">
 
@@ -1178,7 +1163,7 @@ footer{
   </div>
 </section>
 
-<!-- المساعدة -->
+
 
 <section id="help-view" class="view-container">
 
@@ -1210,7 +1195,7 @@ footer{
   </div>
 </section>
 
-<!-- معلومات المنصة -->
+
 
 <section id="info-view" class="view-container">
 
