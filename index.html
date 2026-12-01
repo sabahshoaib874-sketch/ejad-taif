@@ -1183,6 +1183,8 @@ footer{
 
 <div id="toast" class="toast" role="status"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
 
@@ -1238,7 +1240,53 @@ function initTheme(){
 
 }
 
+const firebaseConfig={
+  apiKey:"YOUR_API_KEY",
+  authDomain:"YOUR_PROJECT_ID.firebaseapp.com",
+  projectId:"YOUR_PROJECT_ID",
+  storageBucket:"YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId:"YOUR_SENDER_ID",
+  appId:"YOUR_APP_ID"
+};
+
+const WEEK=7*24*60*60*1000;
+
+let db=null,cloudItems=[];
+
+function initCloud(){
+
+  if(typeof firebase==="undefined"||firebaseConfig.apiKey.startsWith("YOUR_"))return;
+
+  try{
+
+    firebase.initializeApp(firebaseConfig);
+
+    db=firebase.firestore();
+
+    db.collection("items").orderBy("createdAtMs","desc").limit(300).onSnapshot(snapshot=>{
+
+      const now=Date.now();
+
+      cloudItems=snapshot.docs.map(doc=>doc.data()).filter(item=>now-item.createdAtMs<WEEK);
+
+      if(document.getElementById("list-view").style.display==="block"){
+
+        renderItems(document.getElementById("search-input").value);
+
+      }
+
+    },()=>showToast("تعذر الاتصال بقاعدة البيانات."));
+
+  }catch{
+
+    db=null;
+
+  }
+}
+
 function getItems(){
+
+  if(db)return cloudItems;
 
   try{
 
@@ -1272,13 +1320,13 @@ function saveItems(items){
 
 function cleanOldItems(){
 
-  const week=7*24*60*60*1000,now=Date.now();
+  const now=Date.now();
 
   const items=getItems().filter(item=>{
 
     const time=new Date(item.createdAt).getTime();
 
-    return Number.isFinite(time)&&now-time<week;
+    return Number.isFinite(time)&&now-time<WEEK;
 
   });
 
@@ -1358,9 +1406,11 @@ function navigateForm(type){
 
 }
 
-document.getElementById("item-form").addEventListener("submit",function(event){
+document.getElementById("item-form").addEventListener("submit",async function(event){
 
   event.preventDefault();
+
+  const form=this;
 
   const name=document.getElementById("item-name").value.trim();
   const description=document.getElementById("item-description").value.trim();
@@ -1376,24 +1426,71 @@ document.getElementById("item-form").addEventListener("submit",function(event){
 
   }
 
-  const item={
-    id:"EJAD-"+Date.now(),
-    type:currentType,
-    name,
-    description,
-    location,
-    date,
-    contact,
-    createdAt:new Date().toISOString()
-  };
+  const now=Date.now();
+  const id="EJAD-"+now;
 
-  const items=getItems();
+  if(db){
 
-  items.unshift(item);
+    const button=form.querySelector(".btn-submit");
+    const expireAt=firebase.firestore.Timestamp.fromMillis(now+WEEK);
 
-  if(!saveItems(items))return;
+    button.disabled=true;
 
-  this.reset();
+    try{
+
+      await db.collection("items").doc(id).set({
+        id,
+        type:currentType,
+        name,
+        description,
+        location,
+        date,
+        createdAtMs:now,
+        expireAt
+      });
+
+      if(contact){
+
+        await db.collection("contacts").doc(id).set({
+          contact,
+          createdAtMs:now,
+          expireAt
+        });
+
+      }
+
+    }catch{
+
+      showToast("تعذر حفظ البيانات، حاول مرة أخرى.");
+
+      button.disabled=false;
+
+      return;
+
+    }
+
+    button.disabled=false;
+
+  }else{
+
+    const items=getItems();
+
+    items.unshift({
+      id,
+      type:currentType,
+      name,
+      description,
+      location,
+      date,
+      contact,
+      createdAt:new Date(now).toISOString()
+    });
+
+    if(!saveItems(items))return;
+
+  }
+
+  form.reset();
 
   showToast("تم تسجيل الغرض بنجاح.");
 
@@ -1535,7 +1632,9 @@ function downloadQR(){
 
 initTheme();
 
-cleanOldItems();
+initCloud();
+
+if(!db)cleanOldItems();
 
 document.getElementById("item-date").value=new Date().toLocaleDateString("en-CA");
 
