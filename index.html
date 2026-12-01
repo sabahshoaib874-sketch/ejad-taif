@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -81,17 +80,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   transition:background .35s ease
 }
 
-/* شعار الكلية */
+/* شعار المؤسسة */
 
 .logo-box{
   display:flex;
   align-items:center;
-  gap:12px;
   flex-shrink:0;
-  padding:8px 13px;
-  background:var(--glass-sub);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
+  padding:8px 14px;
+  background:rgba(255,255,255,.92);
   border:1px solid var(--glass-border);
   border-radius:15px;
   cursor:pointer;
@@ -99,30 +95,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 }
 
 .logo-box img{
-  width:36px;
-  height:36px;
-  object-fit:contain;
-  flex-shrink:0
-}
-
-.logo-text{
-  display:flex;
-  flex-direction:column;
-  text-align:right;
-  gap:2px
-}
-
-.logo-text strong{
-  color:var(--logo-title);
-  font-size:15px;
-  white-space:nowrap
-}
-
-.logo-text span{
-  font-size:10px;
-  color:var(--muted);
-  direction:ltr;
-  text-align:right
+  height:46px;
+  width:auto;
+  display:block
 }
 
 /* البحث */
@@ -619,11 +594,8 @@ footer{
 @media(max-width:850px){
   .nav-glass{gap:8px;padding:0 12px}
 
-  .logo-text strong{font-size:12px}
-  .logo-text span{font-size:8px}
-
-  .logo-box{gap:7px;padding:7px}
-  .logo-box img{width:30px;height:30px}
+  .logo-box{padding:6px 10px}
+  .logo-box img{height:34px;width:auto}
 
   .nav-icon{width:39px;height:39px}
   .nav-icon svg{width:18px;height:18px}
@@ -728,14 +700,7 @@ footer{
   <!-- الشعار الرسمي -->
 
   <div class="logo-box" onclick="showView('home')" aria-label="الصفحة الرئيسية">
-
-    <img src="tvtc-logo.png" alt="شعار المؤسسة العامة للتدريب التقني والمهني">
-
-    <div class="logo-text">
-      <strong>الكلية التقنية بالطائف</strong>
-      <span>Technical College</span>
-    </div>
-
+    <img src="tvtc-logo.png" alt="المؤسسة العامة للتدريب التقني والمهني">
   </div>
 
   <!-- مربع البحث -->
